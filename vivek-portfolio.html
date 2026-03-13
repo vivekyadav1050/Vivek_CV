@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivek Yadav — Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080B11;
+  --bg1: #0D1117;
+  --bg2: #111827;
+  --bg3: #1a2235;
+  --card: #0f1623;
+  --card2: #161f30;
+  --border: rgba(99,179,255,0.12);
+  --border2: rgba(99,179,255,0.25);
+  --ink: #F0F4FF;
+  --ink2: #8B9CBB;
+  --ink3: #4A5A78;
+  --cyan: #00D9FF;
+  --green: #00FF9D;
+  --purple: #A855F7;
+  --orange: #FF6B2B;
+  --yellow: #FFD60A;
+  --pink: #FF4D8D;
+  --easy: #00C278;
+  --med: #FFB800;
+  --hard: #FF4444;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;cursor:none}
+.cursor{width:8px;height:8px;background:var(--cyan);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen;transform:translate(-50%,-50%)}
+.cursor-ring{width:32px;height:32px;border:1.5px solid rgba(0,217,255,0.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,border-color 0.2s}
+.cursor-ring.hov{width:50px;height:50px;border-color:var(--cyan)}
+body::after{content:'';position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,217,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,217,255,0.025) 1px,transparent 1px);background-size:64px 64px;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 2.5rem;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,11,17,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.1rem;color:var(--ink);text-decoration:none;letter-spacing:-0.02em}
+.nav-logo .hi{color:var(--cyan)}
+.nav-links{display:flex;gap:0.15rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink3);text-decoration:none;padding:5px 12px;border-radius:6px;transition:all 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan);background:rgba(0,217,255,0.08)}
+.nav-cv{font-size:0.75rem;font-weight:700;background:linear-gradient(135deg,var(--cyan),var(--green));color:#050A0E;border:none;cursor:pointer;padding:7px 16px;border-radius:6px;font-family:'Space Grotesk',sans-serif;letter-spacing:0.06em;text-transform:uppercase;transition:transform 0.15s,box-shadow 0.2s;box-shadow:0 0 22px rgba(0,217,255,0.3);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.nav-cv:hover{transform:translateY(-1px);box-shadow:0 0 35px rgba(0,217,255,0.5)}
+.wrap{position:relative;z-index:2;max-width:1140px;margin:0 auto;padding:6rem 2.5rem}
+.wrap.hero-wrap{padding-top:9rem;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.s-label{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:0.9rem}
+.s-label::before{content:'';width:18px;height:1px;background:var(--cyan)}
+.s-title{font-family:'Outfit',sans-serif;font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-bottom:2.8rem}
+hr.sdiv{border:none;border-top:1px solid var(--border);max-width:1140px;margin:0 auto;position:relative;z-index:2}
+
+/* HERO */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.04)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes scrollPulse{0%,100%{opacity:0.3}50%{opacity:1}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(90px)}
+.orb1{width:420px;height:420px;right:-80px;top:5%;background:radial-gradient(circle,rgba(0,217,255,0.18),transparent 70%);animation:orbFloat 9s ease-in-out infinite}
+.orb2{width:320px;height:320px;right:160px;bottom:8%;background:radial-gradient(circle,rgba(168,85,247,0.18),transparent 70%);animation:orbFloat 11s 2s ease-in-out infinite reverse}
+.orb3{width:220px;height:220px;left:-40px;top:42%;background:radial-gradient(circle,rgba(0,255,157,0.13),transparent 70%);animation:orbFloat 7s 1s ease-in-out infinite}
+
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.8rem;letter-spacing:0.12em;color:var(--green);margin-bottom:1.4rem;display:flex;align-items:center;gap:10px;opacity:0;animation:fadeUp 0.7s 0.1s ease forwards}
+.hero-eyebrow .comment{color:var(--ink3)}
+.blink{animation:blink 1s step-end infinite}
+.hero-name{font-family:'Outfit',sans-serif;font-size:clamp(3.8rem,10vw,7rem);font-weight:900;line-height:0.88;letter-spacing:-0.04em;margin-bottom:1rem;opacity:0;animation:fadeUp 0.8s 0.2s ease forwards}
+.glow-text{background:linear-gradient(135deg,var(--cyan) 0%,var(--green) 40%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:var(--ink2);max-width:560px;line-height:1.8;margin-bottom:2.4rem;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.35s ease forwards}
+.hero-sub strong{color:var(--ink);font-weight:500}
+.hero-stats{display:flex;gap:2.5rem;margin-bottom:2.4rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.5s ease forwards}
+.hs{text-align:left}
+.hs-num{font-family:'Outfit',sans-serif;font-weight:900;font-size:2.1rem;line-height:1;background:linear-gradient(135deg,var(--cyan),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hs-lbl{font-size:0.68rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.1em}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp 0.8s 0.62s ease forwards}
+.btn-glow{display:inline-flex;align-items:center;gap:8px;padding:0.78rem 1.85rem;border-radius:8px;font-weight:600;font-size:0.88rem;text-decoration:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all 0.2s;border:none}
+.btn-pg{background:linear-gradient(135deg,var(--cyan),var(--green));color:#050A0E;box-shadow:0 0 28px rgba(0,217,255,0.32)}
+.btn-pg:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(0,217,255,0.5)}
+.btn-ghost{background:transparent;color:var(--ink2);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,217,255,0.06);transform:translateY(-2px)}
+.scroll-hint{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:3.5rem;opacity:0;animation:fadeUp 1s 1s ease forwards}
+.scroll-hint span{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:var(--ink3);text-transform:uppercase}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--ink3),transparent);animation:scrollPulse 2s ease-in-out infinite}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.about-bio p{color:var(--ink2);font-size:0.98rem;line-height:1.85;margin-bottom:1rem}
+.about-bio p strong{color:var(--ink);font-weight:500}
+.alinks{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.4rem}
+.alink{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:500;text-decoration:none;padding:6px 13px;border-radius:6px;border:1px solid var(--border);color:var(--ink2);background:var(--card);transition:all 0.2s}
+.alink:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px);box-shadow:0 0 20px rgba(0,217,255,0.12)}
+.skills-block{display:flex;flex-direction:column;gap:1.2rem}
+.sg-title{font-family:'JetBrains Mono',monospace;font-size:0.63rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--ink3);margin-bottom:0.45rem}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:0.72rem;padding:4px 11px;border-radius:4px;background:var(--card2);border:1px solid var(--border);color:var(--ink2);transition:all 0.2s;cursor:default}
+.pill:hover{border-color:rgba(0,217,255,0.3);color:#7DD3FC}
+.pill.c{border-color:rgba(0,217,255,0.25);color:#93C5FD}
+.pill.g{border-color:rgba(0,255,157,0.25);color:#86EFAC}
+.pill.p{border-color:rgba(168,85,247,0.25);color:#D8B4FE}
+.pill.o{border-color:rgba(255,107,43,0.25);color:#FCA97D}
+
+/* EDUCATION */
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem 2.5rem;position:relative;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s}
+.edu-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--green),var(--purple))}
+.edu-card:hover{border-color:var(--border2);box-shadow:0 0 40px rgba(0,217,255,0.1)}
+.edu-degree{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:0.3rem}
+.edu-uni{color:var(--cyan);font-size:0.95rem;font-weight:500;margin-bottom:1rem}
+.edu-meta{display:flex;gap:2rem;flex-wrap:wrap}
+.edu-mi{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink2)}
+.edu-mi strong{color:var(--ink)}
+
+/* CP */
+.lc-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden;transition:border-color 0.3s}
+.lc-card::after{content:'614';position:absolute;right:-10px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:'Outfit',sans-serif;font-weight:900;font-size:7rem;color:rgba(255,107,43,0.04);pointer-events:none;letter-spacing:-0.04em}
+.lc-card:hover{border-color:rgba(255,107,43,0.35);box-shadow:0 0 40px rgba(255,107,43,0.08)}
+.lc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:wrap;gap:1rem}
+.lc-id{display:flex;align-items:center;gap:1rem}
+.lc-av{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#FF6B2B,#FF9500);display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;box-shadow:0 0 22px rgba(255,107,43,0.4)}
+.lc-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.05rem}
+.lc-handle{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--ink3)}
+.lc-ext{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:600;text-decoration:none;color:#FF6B2B;border:1px solid rgba(255,107,43,0.35);background:rgba(255,107,43,0.07);padding:7px 14px;border-radius:6px;transition:all 0.2s}
+.lc-ext:hover{background:rgba(255,107,43,0.14);box-shadow:0 0 20px rgba(255,107,43,0.2)}
+.lc-sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.4rem}
+.lc-sc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;transition:border-color 0.2s}
+.lc-sc:hover{border-color:var(--border2)}
+.lc-sn{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.75rem;display:block;line-height:1}
+.lc-sl{font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--ink3);margin-top:3px}
+.lc-sc.tot .lc-sn{color:var(--ink)}
+.lc-sc.easy .lc-sn{color:var(--easy)}
+.lc-sc.med .lc-sn{color:var(--med)}
+.lc-sc.hard .lc-sn{color:var(--hard)}
+.lc-meta{display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1rem}
+.lc-m{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink2)}
+.lc-m strong{color:var(--cyan)}
+.lc-badges{display:flex;gap:0.5rem;flex-wrap:wrap}
+.lc-b{display:inline-flex;align-items:center;gap:5px;font-size:0.7rem;font-family:'JetBrains Mono',monospace;font-weight:500;padding:4px 10px;border-radius:99px}
+.lc-b.gold{background:rgba(255,214,10,0.1);color:#FFD60A;border:1px solid rgba(255,214,10,0.28)}
+.lc-b.sil{background:rgba(148,163,184,0.1);color:#94A3B8;border:1px solid rgba(148,163,184,0.22)}
+.cp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.cp-c{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;transition:all 0.25s}
+.cp-c:hover{transform:translateY(-4px);border-color:var(--border2)}
+.cp-icon{font-size:1.4rem;margin-bottom:0.45rem}
+.cp-plat{font-family:'JetBrains Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink3);margin-bottom:0.3rem}
+.cp-stat{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.5rem}
+.cp-desc{font-size:0.72rem;color:var(--ink3);margin-top:2px}
+
+/* TRAINING */
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.75rem;position:relative;overflow:hidden;transition:all 0.3s}
+.t-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
+.t-card.dsa::before{background:linear-gradient(to bottom,var(--cyan),var(--green))}
+.t-card.cp::before{background:linear-gradient(to bottom,var(--purple),var(--pink))}
+.t-card.edu::before{background:linear-gradient(to bottom,var(--orange),var(--yellow))}
+.t-card.cert::before{background:linear-gradient(to bottom,var(--green),var(--cyan))}
+.t-card:hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:0 8px 40px rgba(0,0,0,0.4)}
+.t-date{font-family:'JetBrains Mono',monospace;font-size:0.66rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:0.55rem}
+.t-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.08rem;margin-bottom:0.35rem}
+.t-org{font-size:0.83rem;color:var(--ink2);margin-bottom:1rem;line-height:1.6}
+.t-tags{display:flex;flex-wrap:wrap;gap:5px}
+.t-tag{font-family:'JetBrains Mono',monospace;font-size:0.68rem;padding:3px 9px;border-radius:4px;background:var(--bg2);border:1px solid var(--border);color:var(--ink3)}
+.certs-inner{display:flex;flex-direction:column;gap:0.6rem}
+.cert-row{display:flex;align-items:center;gap:10px;padding:0.65rem 0.9rem;border-radius:8px;background:var(--bg2);border:1px solid var(--border);transition:all 0.2s}
+.cert-row:hover{border-color:var(--border2);transform:translateX(3px)}
+.cert-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.cert-name{font-weight:500;font-size:0.85rem;flex:1}
+.cert-issuer{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--ink3)}
+
+/* PROJECTS */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;display:flex;flex-direction:column;transition:all 0.3s;position:relative;overflow:hidden}
+.p-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(0,217,255,0.055) 0%,transparent 60%);opacity:0;transition:opacity 0.3s}
+.p-card:hover::before{opacity:1}
+.p-card:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:0 14px 55px rgba(0,0,0,0.5)}
+.p-card.feat{border-color:rgba(0,217,255,0.22)}
+.p-feat-badge{position:absolute;top:14px;right:14px;font-family:'JetBrains Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);background:rgba(0,217,255,0.1);border:1px solid rgba(0,217,255,0.22);padding:3px 8px;border-radius:4px}
+.p-num{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--ink3);margin-bottom:0.9rem;letter-spacing:0.1em}
+.p-icon{font-size:1.9rem;margin-bottom:0.7rem}
+.p-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.15rem;margin-bottom:0.55rem}
+.p-desc{font-size:0.83rem;color:var(--ink2);line-height:1.75;margin-bottom:1.2rem;flex:1}
+.ppills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1.2rem}
+.ppill{font-family:'JetBrains Mono',monospace;font-size:0.67rem;padding:3px 9px;border-radius:4px;background:var(--bg2);border:1px solid var(--border);color:var(--ink3)}
+.p-actions{display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:auto}
+.p-btn{display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;font-weight:500;text-decoration:none;padding:7px 13px;border-radius:6px;border:1px solid var(--border);color:var(--ink2);background:var(--bg2);transition:all 0.2s;font-family:'Space Grotesk',sans-serif}
+.p-btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,217,255,0.07)}
+.p-btn.live{border-color:rgba(0,255,157,0.35);color:var(--green);background:rgba(0,255,157,0.06)}
+.p-btn.live:hover{background:rgba(0,255,157,0.12);box-shadow:0 0 18px rgba(0,255,157,0.14)}
+
+/* CONTACT */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.clinks{display:flex;flex-direction:column;gap:0.7rem}
+.c-link{display:flex;align-items:center;gap:12px;padding:0.95rem 1.25rem;border-radius:10px;background:var(--card);border:1px solid var(--border);text-decoration:none;color:var(--ink2);font-size:0.88rem;transition:all 0.25s}
+.c-link:hover{border-color:var(--cyan);color:var(--cyan);transform:translateX(5px);box-shadow:0 0 28px rgba(0,217,255,0.1)}
+.c-lbl{font-weight:500}
+.c-val{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--ink3);display:block}
+.cv-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden}
+.cv-box::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(0,217,255,0.07),transparent 60%);pointer-events:none}
+.cv-box-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:1.25rem;margin-bottom:0.5rem}
+.cv-box-sub{font-size:0.84rem;color:var(--ink2);margin-bottom:1.5rem;line-height:1.65}
+.cv-dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:0.88rem 2rem;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--green));color:#050A0E;font-weight:700;font-size:0.88rem;text-decoration:none;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;box-shadow:0 0 28px rgba(0,217,255,0.28);transition:all 0.2s}
+.cv-dl:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(0,217,255,0.45)}
+.cv-also{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--border)}
+.cv-also-lbl{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--ink3);text-transform:uppercase;letter-spacing:0.13em;margin-bottom:0.7rem}
+.cv-also-btns{display:flex;gap:0.7rem;flex-wrap:wrap}
+
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:1.75rem 2.5rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--ink3);letter-spacing:0.08em}
+
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  nav .nav-links{display:none}
+  .wrap{padding:4rem 1.5rem}
+  .about-grid,.cgrid{grid-template-columns:1fr;gap:2.5rem}
+  .tgrid,.pgrid{grid-template-columns:1fr}
+  .lc-sgrid,.cp-grid{grid-template-columns:repeat(2,1fr)}
+  .orb1,.orb2,.orb3{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span class="hi">&lt;</span>Vivek<span class="hi">/&gt;</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#cp">CP</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="VivekYadav_Resume_Jan_2026.pdf" download class="nav-cv">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download CV
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="wrap hero-wrap" style="position:relative">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-eyebrow"><span class="comment">// hello world! I am a</span> Software Developer<span class="blink">_</span></div>
+  <h1 class="hero-name">
+    <span style="display:block">Vivek</span>
+    <span style="display:block" class="glow-text">Yadav</span>
+  </h1>
+  <p class="hero-sub">
+    <strong>B.Tech CSE @ Lovely Professional University</strong> · Full-Stack Developer · Competitive Programmer.
+    I build real-world web products and solve algorithmic challenges — <strong>614+ LeetCode problems</strong> and counting.
+  </p>
+  <div class="hero-stats">
+    <div class="hs"><span class="hs-num">614+</span><span class="hs-lbl">LC Solved</span></div>
+    <div class="hs"><span class="hs-num">1,711</span><span class="hs-lbl">Submissions/yr</span></div>
+    <div class="hs"><span class="hs-num">500+</span><span class="hs-lbl">GFG Problems</span></div>
+    <div class="hs"><span class="hs-num">7.5</span><span class="hs-lbl">CGPA</span></div>
+  </div>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-glow btn-pg">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      View Projects
+    </a>
+    <a href="#contact" class="btn-glow btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Let's Talk
+    </a>
+    <a href="VivekYadav_Resume_Jan_2026.pdf" download class="btn-glow btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download CV
+    </a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<hr class="sdiv">
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap reveal">
+  <div class="s-label">01 — About Me</div>
+  <h2 class="s-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-bio">
+      <p>I'm <strong>Vivek Yadav</strong>, a Computer Science & Engineering student at <strong>Lovely Professional University</strong> (Batch 2023–27), from Prayagraj, Uttar Pradesh.</p>
+      <p>My engineering philosophy: write clean code, build scalable systems, and always understand the fundamentals. I specialize in <strong>Python, Flask, and Java</strong> for backend development and bring products to life with modern web technologies.</p>
+      <p>I'm relentless about <strong>problem solving</strong> — with 614+ LeetCode problems, 500+ GFG solutions, and active participation on HackerRank, I approach every challenge methodically and efficiently.</p>
+      <p>Currently seeking <strong>internship opportunities</strong> to apply full-stack and DSA skills in a real-world engineering environment.</p>
+      <div class="alinks">
+        <a href="https://www.linkedin.com/in/vivek-yadav-ab96b524b" target="_blank" class="alink">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://leetcode.com/u/VivekYadav_70/" target="_blank" class="alink">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          LeetCode
+        </a>
+        <a href="https://www.hackerrank.com/profile/vivekyadav1050" target="_blank" class="alink">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          HackerRank
+        </a>
+        <a href="https://github.com/vivekyadav1050" target="_blank" class="alink">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="skills-block">
+      <div><div class="sg-title">Languages</div>
+        <div class="pills"><span class="pill c">Python</span><span class="pill c">Java</span><span class="pill">C</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill o">Dart</span><span class="pill o">Kotlin</span></div>
+      </div>
+      <div><div class="sg-title">Frameworks</div>
+        <div class="pills"><span class="pill g">Flask</span><span class="pill g">Django</span><span class="pill g">Flutter</span><span class="pill">Pandas</span><span class="pill">Matplotlib</span><span class="pill">Seaborn</span></div>
+      </div>
+      <div><div class="sg-title">Databases & Tools</div>
+        <div class="pills"><span class="pill p">MySQL</span><span class="pill p">MongoDB</span><span class="pill">VS Code</span><span class="pill">Jupyter</span><span class="pill">MongoDB Atlas</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="sdiv">
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="wrap reveal">
+  <div class="s-label">02 — Education</div>
+  <h2 class="s-title">Academic Background</h2>
+  <div class="edu-card">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+        <div class="edu-uni">Lovely Professional University, Phagwara</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--ink3)">2023 — 2027</div>
+        <div style="font-family:'Outfit',sans-serif;font-weight:800;font-size:1.4rem;color:var(--cyan)">7.5 CGPA</div>
+      </div>
+    </div>
+    <div class="edu-meta" style="margin-top:1.4rem">
+      <div class="edu-mi">📍 <strong>Phagwara, Punjab</strong></div>
+      <div class="edu-mi">🎓 <strong>4-Year Program</strong></div>
+      <div class="edu-mi">💻 <strong>Core CS Specialization</strong></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:1.2rem">
+      <span class="pill c">Data Structures</span><span class="pill c">Algorithms</span>
+      <span class="pill g">DBMS</span><span class="pill g">Operating Systems</span>
+      <span class="pill p">Computer Networks</span><span class="pill p">OOP</span>
+      <span class="pill o">Discrete Mathematics</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="sdiv">
+
+<!-- CP -->
+<section id="cp">
+<div class="wrap reveal">
+  <div class="s-label">03 — Competitive Programming</div>
+  <h2 class="s-title">Problem Solving Stats</h2>
+  <div class="lc-card">
+    <div class="lc-top">
+      <div class="lc-id">
+        <div class="lc-av">VY</div>
+        <div>
+          <div class="lc-name">Vivek Yadav</div>
+          <div class="lc-handle">@VivekYadav_70 · Global Rank #1,16,079</div>
+        </div>
+      </div>
+      <a href="https://leetcode.com/u/VivekYadav_70/" target="_blank" class="lc-ext">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Open LeetCode Profile ↗
+      </a>
+    </div>
+    <div class="lc-sgrid">
+      <div class="lc-sc tot"><span class="lc-sn">614</span><span class="lc-sl">Total Solved</span></div>
+      <div class="lc-sc easy"><span class="lc-sn">318</span><span class="lc-sl">Easy / 930</span></div>
+      <div class="lc-sc med"><span class="lc-sn">284</span><span class="lc-sl">Medium / 2022</span></div>
+      <div class="lc-sc hard"><span class="lc-sn">12</span><span class="lc-sl">Hard / 913</span></div>
+    </div>
+    <div class="lc-meta">
+      <span class="lc-m">Active Days: <strong>212</strong></span>
+      <span class="lc-m">Max Streak: <strong>29 days</strong></span>
+      <span class="lc-m">1-yr Submissions: <strong>1,711</strong></span>
+      <span class="lc-m">Attempting: <strong>22</strong></span>
+    </div>
+    <div class="lc-badges">
+      <span class="lc-b gold">🏅 50 Days Badge 2026</span>
+      <span class="lc-b gold">⚡ SQL 50</span>
+      <span class="lc-b sil">4 Badges Total</span>
+    </div>
+  </div>
+  <div class="cp-grid">
+    <div class="cp-c">
+      <div class="cp-icon">⚡</div>
+      <div class="cp-plat">LeetCode</div>
+      <div class="cp-stat" style="color:var(--orange)">614+</div>
+      <div class="cp-desc">Problems solved</div>
+    </div>
+    <div class="cp-c">
+      <div class="cp-icon">🌿</div>
+      <div class="cp-plat">GeeksforGeeks</div>
+      <div class="cp-stat" style="color:var(--green)">500+</div>
+      <div class="cp-desc">Problems practiced</div>
+    </div>
+    <div class="cp-c">
+      <div class="cp-icon">⭐</div>
+      <div class="cp-plat">HackerRank Python</div>
+      <div class="cp-stat" style="color:var(--yellow)">5★</div>
+      <div class="cp-desc">Top proficiency</div>
+    </div>
+    <div class="cp-c">
+      <div class="cp-icon">🔷</div>
+      <div class="cp-plat">HackerRank PS</div>
+      <div class="cp-stat" style="color:var(--purple)">3★</div>
+      <div class="cp-desc">Problem Solving</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.25rem">
+    <a href="https://leetcode.com/u/VivekYadav_70/" target="_blank" class="btn-glow btn-ghost" style="font-size:0.8rem;padding:7px 16px">LeetCode ↗</a>
+    <a href="https://www.hackerrank.com/profile/vivekyadav1050" target="_blank" class="btn-glow btn-ghost" style="font-size:0.8rem;padding:7px 16px">HackerRank ↗</a>
+  </div>
+</div>
+</section>
+
+<hr class="sdiv">
+
+<!-- TRAINING -->
+<section id="training">
+<div class="wrap reveal">
+  <div class="s-label">04 — Training & Certifications</div>
+  <h2 class="s-title">Learning Journey</h2>
+  <div class="tgrid">
+    <div class="t-card cp">
+      <div class="t-date">January 2026</div>
+      <div class="t-title">Competitive Programming</div>
+      <div class="t-org">AlgoTuto — Advanced CP bootcamp: contest strategies, advanced graph theory, segment trees, binary lifting, and optimization techniques.</div>
+      <div class="t-tags"><span class="t-tag">CP</span><span class="t-tag">Graph Theory</span><span class="t-tag">DP</span><span class="t-tag">Segment Trees</span><span class="t-tag">Greedy</span></div>
+    </div>
+    <div class="t-card dsa">
+      <div class="t-date">June – July 2025</div>
+      <div class="t-title">Data Structures & Algorithms</div>
+      <div class="t-org">CipherSchools — Comprehensive DSA training covering all major data structures, algorithmic paradigms, and structured interview preparation.</div>
+      <div class="t-tags"><span class="t-tag">Arrays</span><span class="t-tag">Trees</span><span class="t-tag">Graphs</span><span class="t-tag">Hashing</span><span class="t-tag">Backtracking</span></div>
+    </div>
+    <div class="t-card cert">
+      <div class="t-date">Certifications</div>
+      <div class="t-title">Professional Credentials</div>
+      <div class="t-org" style="margin-bottom:0.9rem">Verified certificates from industry-recognized platforms.</div>
+      <div class="certs-inner">
+        <div class="cert-row"><div class="cert-dot" style="background:var(--orange)"></div><div class="cert-name">Java Programming</div><div class="cert-issuer">GeeksforGeeks</div></div>
+        <div class="cert-row"><div class="cert-dot" style="background:var(--cyan)"></div><div class="cert-name">DSA Certification</div><div class="cert-issuer">CipherSchools</div></div>
+        <div class="cert-row"><div class="cert-dot" style="background:var(--green)"></div><div class="cert-name">Problem Solving</div><div class="cert-issuer">HackerRank</div></div>
+      </div>
+    </div>
+    <div class="t-card edu">
+      <div class="t-date">2023 – 2027 (Ongoing)</div>
+      <div class="t-title">B.Tech Computer Science</div>
+      <div class="t-org">Lovely Professional University — Core CSE curriculum with 7.5 CGPA, covering OS, DBMS, Networks, OOP, and Compiler Design.</div>
+      <div class="t-tags"><span class="t-tag">OS</span><span class="t-tag">DBMS</span><span class="t-tag">Networks</span><span class="t-tag">OOP</span><span class="t-tag">Compiler Design</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<hr class="sdiv">
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="wrap reveal">
+  <div class="s-label">05 — Projects</div>
+  <h2 class="s-title">Things I've Built</h2>
+  <div class="pgrid">
+
+    <div class="p-card feat">
+      <span class="p-feat-badge">Featured</span>
+      <div class="p-num">01 / 03</div>
+      <div class="p-icon">🎓</div>
+      <div class="p-title">Learnify</div>
+      <div class="p-desc">Full-stack learning & assessment platform with role-based auth (Student/Instructor), timed MCQ tests with auto-submission, OTP email verification via Flask-Mail, leaderboard rankings, and instructor analytics with class-wise progress.</div>
+      <div class="ppills"><span class="ppill">Flask</span><span class="ppill">MySQL</span><span class="ppill">HTML/CSS/JS</span><span class="ppill">Flask-Mail</span><span class="ppill">OTP Auth</span></div>
+      <div class="p-actions">
+        <a href="https://github.com/vivekyadav1050/Learnify" target="_blank" class="p-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Source Code
+        </a>
+        <a href="https://github.com/vivekyadav1050/Learnify" target="_blank" class="p-btn live">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Live Project ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-num">02 / 03</div>
+      <div class="p-icon">☁️</div>
+      <div class="p-title">CloudKeep</div>
+      <div class="p-desc">Cloud-native note-taking app deployed on CloudIgnite. Full CRUD for notes with user authentication, session management, cloud storage for assets, and a fully responsive HTML/CSS/JS interface across devices.</div>
+      <div class="ppills"><span class="ppill">CloudIgnite</span><span class="ppill">HTML/CSS/JS</span><span class="ppill">Cloud Storage</span><span class="ppill">Session Auth</span></div>
+      <div class="p-actions">
+        <a href="https://github.com/vivekyadav1050/CloudKeep" target="_blank" class="p-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Source Code
+        </a>
+        <a href="https://github.com/vivekyadav1050/CloudKeep" target="_blank" class="p-btn live">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Live Project ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-num">03 / 03</div>
+      <div class="p-icon">🔥</div>
+      <div class="p-title">CloudIgnite</div>
+      <div class="p-desc">Cloud services platform unifying Storage, Hosting, Database, and Authentication APIs. Built to simplify deployment and infrastructure management — enabling rapid iteration and scalable web application development.</div>
+      <div class="ppills"><span class="ppill">Cloud Platform</span><span class="ppill">Hosting API</span><span class="ppill">Database</span><span class="ppill">Storage</span><span class="ppill">Auth</span></div>
+      <div class="p-actions">
+        <a href="https://github.com/vivekyadav1050/Cloudignite" target="_blank" class="p-btn">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Source Code
+        </a>
+        <a href="https://github.com/vivekyadav1050/Cloudignite" target="_blank" class="p-btn live">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Live Project ↗
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<hr class="sdiv">
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="wrap reveal">
+  <div class="s-label">06 — Contact</div>
+  <h2 class="s-title">Let's Connect</h2>
+  <div class="cgrid">
+    <div class="clinks">
+      <a href="mailto:Vivekdrivelpu@gmail.com" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        <div><div class="c-lbl">Email</div><span class="c-val">Vivekdrivelpu@gmail.com</span></div>
+      </a>
+      <a href="tel:+919335960949" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.12 1.2 2 2 0 012.1 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        <div><div class="c-lbl">Phone</div><span class="c-val">+91 93359 60949</span></div>
+      </a>
+      <a href="https://www.linkedin.com/in/vivek-yadav-ab96b524b" target="_blank" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        <div><div class="c-lbl">LinkedIn</div><span class="c-val">Vivek Yadav | LinkedIn</span></div>
+      </a>
+      <a href="https://leetcode.com/u/VivekYadav_70/" target="_blank" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <div><div class="c-lbl">LeetCode</div><span class="c-val">VivekYadav_70 — LeetCode Profile</span></div>
+      </a>
+      <a href="https://www.hackerrank.com/profile/vivekyadav1050" target="_blank" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <div><div class="c-lbl">HackerRank</div><span class="c-val">vivekyadav1050</span></div>
+      </a>
+      <a href="https://github.com/vivekyadav1050" target="_blank" class="c-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        <div><div class="c-lbl">GitHub</div><span class="c-val">vivekyadav1050</span></div>
+      </a>
+    </div>
+    <div class="cv-box">
+      <div style="font-size:2.2rem;margin-bottom:1rem">📄</div>
+      <div class="cv-box-title">Download My Resume</div>
+      <div class="cv-box-sub">Get a complete overview of my skills, projects, education, and competitive programming achievements in a clean, professional PDF format — ready to share.</div>
+      <a href="VivekYadav_Resume_Jan_2026.pdf" download="VivekYadav_Resume_Jan_2026.pdf" class="cv-dl">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV — PDF
+      </a>
+      <div class="cv-also">
+        <div class="cv-also-lbl">Also find me on</div>
+        <div class="cv-also-btns">
+          <a href="https://github.com/vivekyadav1050" target="_blank" class="btn-glow btn-ghost" style="font-size:0.77rem;padding:6px 13px">GitHub</a>
+          <a href="https://www.linkedin.com/in/vivek-yadav-ab96b524b" target="_blank" class="btn-glow btn-ghost" style="font-size:0.77rem;padding:6px 13px">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <span style="color:var(--cyan)">&lt;</span> Vivek Yadav <span style="color:var(--ink3)">/</span> Software Developer <span style="color:var(--ink3)">/</span> Prayagraj, UP <span style="color:var(--ink3)">/</span> 2026 <span style="color:var(--cyan)">&gt;</span>
+</footer>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cursor');
+const rng = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function animC(){
+  cur.style.transform=`translate(${mx-4}px,${my-4}px)`;
+  rx+=(mx-rx-16)*0.13; ry+=(my-ry-16)*0.13;
+  rng.style.transform=`translate(${rx}px,${ry}px)`;
+  requestAnimationFrame(animC);
+})();
+document.querySelectorAll('a,button,.p-card,.t-card,.cp-c,.lc-sc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>rng.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>rng.classList.remove('hov'));
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Active nav
+const secs=document.querySelectorAll('section[id]');
+const navAs=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  navAs.forEach(a=>{
+    const active=a.getAttribute('href')==='#'+cur;
+    a.style.color=active?'var(--cyan)':'';
+    a.style.background=active?'rgba(0,217,255,0.08)':'';
+  });
+});
+</script>
+</body>
+</html>
